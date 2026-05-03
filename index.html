@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <!-- KARAKTER SORUNUNU ÇÖZEN KRÝTÝK SATIR -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sene Can Olim Hasankale | Iþgýn Sirkesi</title>
+    <style>
+        :root {
+            --hasankale-yesili: #1b4332;
+            --erzurum-beyazi: #ffffff;
+            --toprak-tonu: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', sans-serif;
+            background-color: #f0f2f0;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .kutu {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+            border: 2px solid var(--hasankale-yesili);
+        }
+
+        .ust-kisim {
+            background-color: var(--hasankale-yesili);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .slogan {
+            font-size: 1.4rem;
+            font-weight: bold;
+            font-style: italic;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .alt-baslik {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .icerik {
+            padding: 25px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--hasankale-yesili);
+            font-size: 1.8rem;
+            margin: 15px 0;
+        }
+
+        .aciklama {
+            color: #444;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .fiyat-alani {
+            background: #f1f8f4;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .fiyat {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #2d6a4f;
+        }
+
+        .sayac {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .sayac-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--hasankale-yesili);
+            font-weight: bold;
+        }
+
+        .siparis-btn {
+            background-color: var(--hasankale-yesili);
+            color: white;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            .siparis-btn:hover {
+                background-color: #081c15;
+            }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .yasal {
+            font-size: 0.7rem;
+            color: #777;
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="kutu">
+        <div class="ust-kisim">
+            <span class="slogan">"Sene Can Olim Hasankale"</span>
+            <span class="alt-baslik">Erzurum'un Meþhur Iþgýn Sirkesi</span>
+        </div>
+
+        <div class="icerik">
+            <h1>Geleneksel Iþgýn Sirkesi</h1>
+            <p class="aciklama">Erzurum yaylalarýndan özenle toplanan ýþgýnlarla hazýrlanan, %100 doðal þifa kaynaðý.</p>
+
+            <div class="fiyat-alani">
+                <div class="fiyat" id="toplam">1.000 TL</div>
+                <div class="sayac">
+                    <button class="sayac-btn" onclick="degis(-1)">-</button>
+                    <b id="adet">1</b>
+                    <button class="sayac-btn" onclick="degis(1)">+</button>
+                </div>
+            </div>
+
+            <div id="form-alani" style="display:none;">
+                <input type="text" id="isim" placeholder="Adýnýz Soyadýnýz">
+                <textarea id="adres" rows="3" placeholder="Teslimat Adresiniz"></textarea>
+            </div>
+
+            <button class="siparis-btn" id="ana-btn" onclick="ilerle()">SEPETE EKLE & ADRES GÝR</button>
+
+            <div class="yasal">
+                * Ýlaç deðildir. Geleneksel gýda takviyesidir.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let miktar = 1;
+        const birim = 1000;
+
+        function degis(n) {
+            miktar = Math.max(1, miktar + n);
+            document.getElementById('adet').innerText = miktar;
+            document.getElementById('toplam').innerText = (miktar * birim).toLocaleString('tr-TR') + " TL";
+        }
+
+        function ilerle() {
+            const form = document.getElementById('form-alani');
+            const btn = document.getElementById('ana-btn');
+
+            if (form.style.display === 'none') {
+                form.style.display = 'block';
+                btn.innerText = "WHATSAPP ÝLE SÝPARÝÞÝ BÝTÝR";
+                btn.style.backgroundColor = "#25d366";
+            } else {
+                const ad = document.getElementById('isim').value;
+                const adr = document.getElementById('adres').value;
+                if (!ad || !adr) { alert("Lütfen bilgileri doldurun!"); return; }
+
+                const metin = `*YENÝ SÝPARÝÞ - HASANKALE*%0A` +
+                    `--------------------------%0A` +
+                    `*Müþteri:* ${ad}%0A` +
+                    `*Adet:* ${miktar} Adet (500ml)%0A` +
+                    `*Toplam:* ${miktar * birim} TL%0A` +
+                    `*Adres:* ${adr}%0A` +
+                    `--------------------------`;
+                window.open(`https://wa.me/905376704398?text=${metin}`, '_blank');
+            }
+        }
+    </script>
+
+</body>
+</html>
